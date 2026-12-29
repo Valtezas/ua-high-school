@@ -1,0 +1,315 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-line: var(--navy-line);
+  --color-red: var(--red);
+  --color-teal: var(--teal);
+  --color-sakura: var(--sakura);
+  --color-red-deep: var(--red-deep);
+  --color-sky: var(--sky);
+  --color-gold-soft: var(--gold-soft);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-papel: 4px 4px 0 0 color-mix(in oklab, var(--foreground) 14%, transparent);
+  --font-display: "Bricolage Grotesque", "Zen Kaku Gothic New", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Zen Kaku Gothic New", "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Caveat", "Zen Kaku Gothic New", cursive;
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Paleta extraída das referências: azul-cobalto do céu, vidro das torres,
+     amarelo do pôr do sol, vermelho das portas e rosa das flores. */
+  --background: oklch(0.995 0.003 240);
+  --foreground: oklch(0.23 0.07 266);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23 0.07 266);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.44 0.2 264);
+  --primary-foreground: oklch(0.99 0.004 240);
+  --secondary: oklch(0.955 0.03 240);
+  --secondary-foreground: oklch(0.3 0.12 265);
+  --muted: oklch(0.955 0.03 240);
+  --muted-foreground: oklch(0.45 0.045 262);
+  --accent: oklch(0.93 0.045 240);
+  --accent-foreground: oklch(0.3 0.12 265);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.89 0.03 250);
+  --input: oklch(0.89 0.03 250);
+  --ring: oklch(0.44 0.2 264);
+  --gold: oklch(0.87 0.165 92);
+  --gold-deep: oklch(0.5 0.11 80);
+  --red: oklch(0.55 0.21 25);
+  --red-deep: oklch(0.47 0.18 25);
+  --sky: oklch(0.92 0.05 235);
+  --gold-soft: oklch(0.965 0.06 95);
+  --teal: oklch(0.7 0.1 205);
+  --sakura: oklch(0.95 0.035 355);
+  --navy-deep: oklch(0.23 0.085 266);
+  --navy-line: oklch(1 0 0 / 16%);
+  --shadow-pop: 6px 6px 0 0 var(--foreground);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@utility slot-pattern {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 13px,
+    color-mix(in oklab, currentColor 9%, transparent) 13px 14px
+  );
+}
+
+@utility vertical-jp {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.5em;
+}
+
+/* Marca-texto amarelo sob palavras em destaque */
+@utility marca-texto {
+  background-image: linear-gradient(transparent 58%, var(--gold) 58%, var(--gold) 92%, transparent 92%);
+}
+
+/* Papel quadriculado de caderno */
+@utility caderno {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Faixa tricolor: azul, amarelo e vermelho da escola */
+@utility faixa-escola {
+  background-image: linear-gradient(
+    90deg,
+    var(--primary) 0 60%,
+    var(--gold) 60% 85%,
+    var(--red) 85% 100%
+  );
+}
+
+/* Bolinhas discretas, na cor do texto do bloco */
+@utility pontilhado {
+  background-image: radial-gradient(color-mix(in oklab, currentColor 20%, transparent) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+/* Listras de aviso, usadas nas áreas de treino */
+@utility listras {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--gold) 0 14px,
+    var(--foreground) 14px 28px
+  );
+}
+
+/* Adesivo em forma de estrela */
+@utility estrela {
+  clip-path: polygon(50.0% 0.0%, 59.1% 10.0%, 71.7% 5.0%, 75.6% 17.9%, 89.1% 18.8%, 86.9% 32.2%, 98.7% 38.9%, 91.0% 50.0%, 98.7% 61.1%, 86.9% 67.8%, 89.1% 81.2%, 75.6% 82.1%, 71.7% 95.0%, 59.1% 90.0%, 50.0% 100.0%, 40.9% 90.0%, 28.3% 95.0%, 24.4% 82.1%, 10.9% 81.2%, 13.1% 67.8%, 1.3% 61.1%, 9.0% 50.0%, 1.3% 38.9%, 13.1% 32.2%, 10.9% 18.8%, 24.4% 17.9%, 28.3% 5.0%, 40.9% 10.0%);
+}
+
+/* Sublinhado rabiscado à mão */
+@utility rabisco {
+  position: relative;
+  white-space: nowrap;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.2em;
+    height: 0.3em;
+    background-color: var(--red);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 12 0 22 7 T 42 7 T 62 7 T 82 7 T 102 7 T 118 6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+  }
+}
+
+/* Balanço leve ao passar o mouse */
+@utility balanca {
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      animation: balanca 0.5s ease-in-out;
+    }
+  }
+}
+
+@keyframes balanca {
+  0%, 100% { rotate: 0deg; }
+  30% { rotate: -4deg; }
+  65% { rotate: 3deg; }
+}
+
+/* Faixa em movimento; parada para quem prefere menos animação */
+@media (prefers-reduced-motion: no-preference) {
+  .letreiro {
+    animation: letreiro 40s linear infinite;
+  }
+}
+
+@keyframes letreiro {
+  to {
+    translate: -50% 0;
+  }
+}
